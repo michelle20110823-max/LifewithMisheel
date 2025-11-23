@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Life with Misheel — Blog</title>
+  <meta name="description" content="Misheel-ийн хүндрэлгүй, готик / glitter блог">
+  <link rel="icon" href="assets/favicon.ico">
+  <style>
+    /* === Root colors & fonts === */
+    :root{
+      --dark:#1b002b;      /* deep purple */
+      --accent:#c4002b;    /* red */
+      --muted:#caa8d6;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--dark); color:var(--muted);}
+
+    /* === Page layout === */
+    .app{min-height:100vh;display:flex;gap:24px;padding:28px}
+    .sidebar{width:260px;flex-shrink:0;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:16px;padding:18px;position:relative;overflow:hidden}
+    .content{flex:1;display:flex;flex-direction:column;gap:18px}
+
+    /* === Glitter animated header background (CSS-only) === */
+    .glitter-bg{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.6}
+    .glitter-layer{position:absolute;inset:-20%;background-image:radial-gradient(circle at 10% 10%, rgba(255,255,255,0.18) 0.5px, transparent 1px), radial-gradient(circle at 80% 40%, rgba(255,255,255,0.12) 0.8px, transparent 1px);background-size:20px 20px, 30px 30px;animation:glitter 8s linear infinite}
+    .glitter-layer:nth-child(2){opacity:0.6;transform:scale(1.6);animation-duration:12s}
+    @keyframes glitter{from{transform:translateY(0)}to{transform:translateY(-40vh)}}
+
+    /* === Sidebar content === */
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo img{width:56px;height:56px;border-radius:6px;object-fit:cover;border:2px solid rgba(255,255,255,0.06)}
+    .brand{font-weight:700;color:var(--muted)}
+    .nav{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+    .nav a{padding:10px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600}
+    .nav a:hover{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(196,0,43,0.06));}
+
+    /* === Music player card === */
+    .player{margin-top:18px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .player audio{width:100%;outline:none}
+
+    /* === Posts === */
+    .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .post{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;min-height:140px}
+    .post h3{margin:0 0 8px 0;color:white}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .excerpt{line-height:1.4}
+
+    /* === Top header === */
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .title{font-size:20px;color:white}
+    .search{padding:8px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* === Footer-ish quick pages === */
+    .pages{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{padding:8px 12px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+    /* === Responsive === */
+    @media (max-width:880px){.app{flex-direction:column;padding:16px}.sidebar{width:100%;display:flex;flex-direction:row;gap:12px}.content{width:100%}}
+
+    /* === Accent decorations === */
+    .accent-line{height:6px;background:linear-gradient(90deg,var(--accent),#ff7aa2);border-radius:6px;margin-top:10px}
+
+    /* small glitter sparkles with JS */
+    .sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,#fff, var(--accent));box-shadow:0 0 10px rgba(196,0,43,0.7)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <!-- glitter background inside sidebar -->
+      <div class="glitter-bg" aria-hidden="true">
+        <div class="glitter-layer"></div>
+        <div class="glitter-layer"></div>
+      </div>
+
+      <div class="logo">
+        <!-- Replace assets/logo.png with Tokio Hotel old logo file in your repo -->
+        <img src="assets/logo.png" alt="Tokio Hotel logo (replace this file)">
+        <div>
+          <div class="brand">Misheel — Life & Chaos</div>
+          <div style="font-size:12px;color:var(--muted)">Teenage blog — Dark purple theme</div>
+        </div>
+      </div>
+
+      <div class="accent-line" aria-hidden="true"></div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#posts">Posts</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+
+      <div class="player">
+        <div style="font-weight:700">Music player</div>
+        <!-- Replace 'assets/song.mp3' with your music file in repo. Autoplay is blocked on most browsers; user will press play. -->
+        <audio controls preload="none" id="main-audio">
+          <source src="assets/song.mp3" type="audio/mpeg">
+          Таны хөтөч audio-г дэмжихгүй байна.
+        </audio>
+        <div style="font-size:12px;margin-top:6px;color:var(--muted)">Tip: upload a .mp3 to <code>assets/song.mp3</code> in your repo.</div>
+      </div>
+
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)">
+        <strong>Quick links</strong>
+        <div class="pages" style="margin-top:8px">
+          <div class="pill">Diary</div>
+          <div class="pill">Challenges</div>
+          <div class="pill">Makeup</div>
+        </div>
+      </div>
+
+      <div style="position:absolute;right:10px;bottom:10px;font-size:11px;color:rgba(255,255,255,0.45)">© Misheel</div>
+    </aside>
+
+    <main class="content">
+      <header class="top">
+        <div>
+          <div class="title">Life with Misheel</div>
+          <div style="font-size:13px;color:var(--muted)">A teenage blog about music, makeup and small chaos.</div>
+        </div>
+        <div>
+          <input class="search" placeholder="Search posts..." id="searchInput">
+        </div>
+      </header>
+
+      <section id="posts" class="posts" aria-live="polite">
+        <!-- Example posts: Replace or add more by editing the HTML below -->
+        <article class="post" data-title="Нэг өдөр">
+          <h3>Нэг өдөр</h3>
+          <div class="meta">Nov 23, 2025 • Монгол</div>
+          <p class="excerpt">Энэ бол миний блогын эхний бичвэр — Tokio Hotel-ын хуучин дуртай дуу, гудамжинд үүссэн мөрөөдөл зэрэг тухай.</p>
+        </article>
+
+        <article class="post" data-title="Makeup 101">
+          <h3>Makeup 101</h3>
+          <div class="meta">Oct 31, 2025 • Beauty</div>
+          <p class="excerpt">Энгийн арьс арчилгаа ба анхны нүүр будалтын алхмууд — холимог арьстай хүмүүст зориулсан товч зөвлөмж.</p>
+        </article>
+
+        <article class="post" data-title="Tokio Hotel memory">
+          <h3>Tokio Hotel memory</h3>
+          <div class="meta">Sep 12, 2025 • Music</div>
+          <p class="excerpt">Tom Kaulitz-ын зураг, дуу ба олон жилийн фен болсоны тухай дурсамж.</p>
+        </article>
+      </section>
+
+      <section id="about" style="padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:12px">
+        <h3 style="margin-top:0;color:white">About Me</h3>
+        <p style="color:var(--muted)">Сайн байна уу! Би Мишээл — энэ блог нь миний өдөр тутмын бичвэр, дуу, makeup тестүүд болон challenge-үүдийг дурсан бичин хуваалцах газар. Та миний контентыг GitHub Pages дээр байршуулсан вэбээс харж болно.</p>
+      </section>
+
+      <section id="contact" style="display:flex;gap:12px;align-items:center">
+        <div style="flex:1;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);">
+          <h4 style="margin:0 0 8px 0;color:white">Contact</h4>
+          <p style="color:var(--muted);margin:0">Replace this with how people can reach you (email, Instagram, etc.).</p>
+        </div>
+        <div style="width:220px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);">
+          <strong style="color:white">Pages URL</strong>
+          <div style="color:var(--muted);margin-top:6px">https://michelle20110823-max.github.io/LifewithMisheel/</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Simple search for posts (client-side)
+    const search = document.getElementById('searchInput');
+    search.addEventListener('input', ()=>{
+      const q = search.value.trim().toLowerCase();
+      document.querySelectorAll('.post').forEach(post=>{
+        const title = post.dataset.title.toLowerCase();
+        const excerpt = post.querySelector('.excerpt').textContent.toLowerCase();
+        post.style.display = (title.includes(q) || excerpt.includes(q)) ? '' : 'none';
+      });
+    });
+
+    // Small sparkle generator for fun
+    function makeSparkle(){
+      const s = document.createElement('div');
+      s.className='sparkle';
+      const size = Math.random()*6+3;
+      s.style.width = s.style.height = size+'px';
+      s.style.left = (Math.random()*85 + 5)+'%';
+      s.style.top = (Math.random()*85 + 5)+'%';
+      s.style.opacity = Math.random();
+      document.body.appendChild(s);
+      setTimeout(()=>{s.style.transform='translateY(-30px) scale(0.2)';s.style.opacity='0';},50);
+      setTimeout(()=>s.remove(),1200);
+    }
+    setInterval(makeSparkle,1200);
+
+    // If user has no logo or song, the <img> and <audio> will show broken; we provide tips in the sidebar.
+  </script>
+
+  <!--
+    INSTRUCTIONS for deployment:
+    1) Put this file at the root of your repo as index.html OR put in /docs/index.html and set GitHub Pages source to the docs folder.
+    2) Add these files to your repo:
+       - assets/logo.png  (Tokio Hotel old logo image file)
+       - assets/song.mp3  (music file you want to play)
+       - assets/favicon.ico (optional)
+    3) Commit & push. Go to Settings → Pages and choose Source: "main" branch (or gh-pages) and root (or /docs) depending where you put index.html.
+    4) Wait a few minutes and open: https://michelle20110823-max.github.io/LifewithMisheel/
